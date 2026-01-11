@@ -9,6 +9,7 @@ import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.VibrationEffect
@@ -18,6 +19,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.example.basicalarm.BasicAlarmApp
 import com.example.basicalarm.R
+import com.example.basicalarm.data.AlarmSound
 import com.example.basicalarm.ui.alarm.AlarmRingingActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +39,7 @@ class AlarmService : Service() {
     private var vibrator: Vibrator? = null
     private var currentAlarmId: Long = -1
     private var currentSnoozeEnabled: Boolean = true
+    private var currentSoundId: String = "default"
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -49,11 +52,13 @@ class AlarmService : Service() {
                 val label = intent.getStringExtra(AlarmReceiver.EXTRA_ALARM_LABEL) ?: ""
                 val vibrate = intent.getBooleanExtra(AlarmReceiver.EXTRA_ALARM_VIBRATE, true)
                 val snoozeEnabled = intent.getBooleanExtra(AlarmReceiver.EXTRA_ALARM_SNOOZE, true)
+                val soundId = intent.getStringExtra(AlarmReceiver.EXTRA_ALARM_SOUND_ID) ?: "default"
                 
                 currentAlarmId = alarmId
                 currentSnoozeEnabled = snoozeEnabled
+                currentSoundId = soundId
                 
-                startAlarm(alarmId, label, vibrate, snoozeEnabled)
+                startAlarm(alarmId, label, vibrate, snoozeEnabled, soundId)
             }
             ACTION_DISMISS -> {
                 dismissAlarm()
@@ -66,8 +71,8 @@ class AlarmService : Service() {
         return START_STICKY
     }
 
-    private fun startAlarm(alarmId: Long, label: String, vibrate: Boolean, snoozeEnabled: Boolean) {
-        Log.d(TAG, "Starting alarm: $alarmId")
+    private fun startAlarm(alarmId: Long, label: String, vibrate: Boolean, snoozeEnabled: Boolean, soundId: String) {
+        Log.d(TAG, "Starting alarm: $alarmId with sound: $soundId")
 
         // Create and show notification first (required for foreground service)
         val notification = createNotification(alarmId, label, snoozeEnabled)
@@ -84,7 +89,7 @@ class AlarmService : Service() {
         startActivity(ringingIntent)
 
         // Play alarm sound
-        playAlarmSound()
+        playAlarmSound(soundId)
 
         // Start vibration if enabled
         if (vibrate) {
@@ -146,10 +151,10 @@ class AlarmService : Service() {
         return builder.build()
     }
 
-    private fun playAlarmSound() {
+    private fun playAlarmSound(soundId: String) {
         try {
-            val alarmUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val sound = AlarmSound.getById(soundId)
+            val alarmUri = AlarmSound.getUri(this, sound)
 
             mediaPlayer = MediaPlayer().apply {
                 setDataSource(this@AlarmService, alarmUri)
@@ -163,9 +168,29 @@ class AlarmService : Service() {
                 prepare()
                 start()
             }
-            Log.d(TAG, "Alarm sound started")
+            Log.d(TAG, "Alarm sound started: ${sound.name}")
         } catch (e: Exception) {
             Log.e(TAG, "Error playing alarm sound: ${e.message}")
+            // Fallback to default system alarm
+            try {
+                val fallbackUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                    ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                mediaPlayer = MediaPlayer().apply {
+                    setDataSource(this@AlarmService, fallbackUri)
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ALARM)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    isLooping = true
+                    prepare()
+                    start()
+                }
+                Log.d(TAG, "Fallback alarm sound started")
+            } catch (fallbackError: Exception) {
+                Log.e(TAG, "Error playing fallback sound: ${fallbackError.message}")
+            }
         }
     }
 

@@ -137,6 +137,7 @@ object AlarmScheduler {
             putExtra(AlarmReceiver.EXTRA_ALARM_LABEL, alarm.label)
             putExtra(AlarmReceiver.EXTRA_ALARM_VIBRATE, alarm.vibrate)
             putExtra(AlarmReceiver.EXTRA_ALARM_SNOOZE, alarm.snoozeEnabled)
+            putExtra(AlarmReceiver.EXTRA_ALARM_SOUND_ID, alarm.soundId)
         }
         return PendingIntent.getBroadcast(
             context,

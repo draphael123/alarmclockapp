@@ -14,6 +14,7 @@ import androidx.room.PrimaryKey
  * @param repeatDays Bitmask for repeat days (bit 0 = Sunday, bit 1 = Monday, etc.)
  * @param vibrate Whether to vibrate when alarm fires
  * @param snoozeEnabled Whether snooze is available
+ * @param soundId Identifier for the alarm sound (see AlarmSound)
  * @param createdAt Timestamp when alarm was created
  */
 @Entity(tableName = "alarms")
@@ -27,6 +28,7 @@ data class Alarm(
     val repeatDays: Int = 0, // Bitmask: bit 0 = Sun, 1 = Mon, ... 6 = Sat
     val vibrate: Boolean = true,
     val snoozeEnabled: Boolean = true,
+    val soundId: String = AlarmSound.DEFAULT.id, // Selected alarm sound
     val createdAt: Long = System.currentTimeMillis()
 ) {
     /**

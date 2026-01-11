@@ -13,6 +13,7 @@ class AlarmReceiver : BroadcastReceiver() {
         const val EXTRA_ALARM_LABEL = "alarm_label"
         const val EXTRA_ALARM_VIBRATE = "alarm_vibrate"
         const val EXTRA_ALARM_SNOOZE = "alarm_snooze"
+        const val EXTRA_ALARM_SOUND_ID = "alarm_sound_id"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -27,8 +28,9 @@ class AlarmReceiver : BroadcastReceiver() {
         val label = intent.getStringExtra(EXTRA_ALARM_LABEL) ?: ""
         val vibrate = intent.getBooleanExtra(EXTRA_ALARM_VIBRATE, true)
         val snoozeEnabled = intent.getBooleanExtra(EXTRA_ALARM_SNOOZE, true)
+        val soundId = intent.getStringExtra(EXTRA_ALARM_SOUND_ID) ?: "default"
 
-        Log.d(TAG, "Firing alarm ID: $alarmId, label: $label")
+        Log.d(TAG, "Firing alarm ID: $alarmId, label: $label, sound: $soundId")
 
         // Start foreground service to play alarm
         val serviceIntent = Intent(context, AlarmService::class.java).apply {
@@ -37,6 +39,7 @@ class AlarmReceiver : BroadcastReceiver() {
             putExtra(EXTRA_ALARM_LABEL, label)
             putExtra(EXTRA_ALARM_VIBRATE, vibrate)
             putExtra(EXTRA_ALARM_SNOOZE, snoozeEnabled)
+            putExtra(EXTRA_ALARM_SOUND_ID, soundId)
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
