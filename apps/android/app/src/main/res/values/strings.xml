@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Basic Alarm</string>
+    <string name="alarm_notification_channel_name">Alarm Notifications</string>
+    <string name="alarm_notification_channel_description">Notifications for active alarms</string>
+    <string name="alarm_firing_title">Alarm</string>
+    <string name="alarm_firing_text">Your alarm is ringing</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="add_alarm">Add Alarm</string>
+    <string name="edit_alarm">Edit Alarm</string>
+    <string name="alarm_label_hint">Alarm label</string>
+    <string name="repeat_days">Repeat</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="snooze_enabled">Snooze</string>
+    <string name="no_alarms">No alarms set</string>
+    <string name="next_alarm">Next alarm: %1$s</string>
+    <string name="exact_alarm_permission_title">Exact Alarm Permission Required</string>
+    <string name="exact_alarm_permission_message">This app needs permission to schedule exact alarms to ensure your alarms ring at the precise time you set. Please enable this in settings.</string>
+    <string name="go_to_settings">Go to Settings</string>
+    <string name="notification_permission_title">Notification Permission</string>
+    <string name="notification_permission_message">Allow notifications to see alarm alerts.</string>
+</resources>
+

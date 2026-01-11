@@ -1,0 +1,67 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+
+# Gradle files
+.gradle/
+local.properties
+
+# Signing files
+*.jks
+*.keystore
+
+# Local configuration file
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+.idea/caches
+.navigation/
+
+# Captures folder
+captures/
+
+# NDK
+.externalNativeBuild/
+.cxx/
+
+# IntelliJ
+*.iws
+
+# Keystore files
+*.jks
+*.keystore
+
+# External tool builders
+.externalToolBuilders/
+
+# Proguard folder
+proguard/
+
+# Log Files
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
