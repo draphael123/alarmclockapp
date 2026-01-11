@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { DownloadButton } from '@/components/DownloadButton'
+import { DownloadButtons } from '@/components/DownloadButton'
 
 export const metadata: Metadata = {
   title: 'How It Works — Basic Alarm',
@@ -236,7 +236,7 @@ export default function HowItWorksPage() {
           <p className="text-slate-600 dark:text-slate-400 mb-6">
             Download Basic Alarm and set up your first alarm in seconds.
           </p>
-          <DownloadButton size="large" />
+          <DownloadButtons />
         </section>
       </div>
     </div>

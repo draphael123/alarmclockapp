@@ -1,4 +1,4 @@
-import { DownloadButton } from '@/components/DownloadButton'
+import { DownloadButton, DownloadButtons } from '@/components/DownloadButton'
 
 export default function Home() {
   return (
@@ -34,9 +34,9 @@ export default function Home() {
               Basic Alarm is a no-frills alarm clock for Android. Set your alarms, choose repeat days, and wake up on time. No accounts, no tracking, no complications.
             </p>
 
-            {/* CTA */}
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-3">
-              <DownloadButton size="large" />
+            {/* CTA - Download Buttons */}
+            <div className="mt-10 animate-slide-up stagger-3">
+              <DownloadButtons />
             </div>
           </div>
 
@@ -276,7 +276,7 @@ export default function Home() {
           <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">
             Download Basic Alarm today and start your mornings right. No sign-up required.
           </p>
-          <DownloadButton size="large" />
+          <DownloadButtons />
         </div>
       </section>
     </div>
